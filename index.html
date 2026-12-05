@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mahbooba, will you be mine?</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
@@ -8,31 +8,33 @@
 :root{--bg:#2a1020;--bg2:#3d1630;--rose:#f2b5c4;--blush:#ffe3ea;--gold:#e9c27a;--ink:#fff4f6;
 --serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
-section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px;text-align:center;position:relative;z-index:1}
-h1,h2{font-family:var(--serif);font-weight:300;font-style:italic;line-height:1.15}
-h1{font-size:clamp(2.6rem,11vw,5.5rem);color:var(--blush)}
-h2{font-size:clamp(1.9rem,7vw,3.2rem);color:var(--blush)}
-p{max-width:34ch;font-size:1.1rem;color:#f4d6de}
-.hint{margin-top:34px;color:var(--gold);font-size:.95rem;animation:bob 2.4s ease-in-out infinite}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 18px;text-align:center;position:relative;z-index:1;overflow:hidden}
+h1,h2{font-family:var(--serif);font-weight:300;font-style:italic;line-height:1.15;overflow-wrap:break-word;max-width:100%}
+h1{font-size:clamp(2.4rem,12vw,4.5rem);color:var(--blush)}
+h2{font-size:clamp(1.8rem,8vw,2.8rem);color:var(--blush)}
+p{max-width:30ch;font-size:1.05rem;color:#f4d6de}
+.hint{margin-top:30px;color:var(--gold);font-size:.95rem;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
-.photo{width:min(78vw,340px);padding:12px 12px 46px;background:#fff7f8;border-radius:4px;box-shadow:0 20px 50px #0008;transform:rotate(var(--r,-2deg));margin-bottom:34px}
-.photo img{width:100%;display:block;border-radius:2px}
-.photo.wide img{aspect-ratio:3/1.7;object-fit:cover}
-.photo span{display:block;color:#5a2036;font-family:var(--serif);font-style:italic;margin-top:10px}
+.photo{width:min(78vw,300px);padding:10px 10px 40px;background:#fff7f8;border-radius:4px;box-shadow:0 18px 44px #0008;transform:rotate(var(--r,-2deg));margin-bottom:28px}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 25%;display:block;border-radius:2px;background:#e9d6db}
+.photo.wide{width:min(88vw,380px)}
+.photo.wide img{aspect-ratio:16/9;object-position:center}
+.photo span{display:block;color:#5a2036;font-family:var(--serif);font-style:italic;margin-top:10px;font-size:1rem;line-height:1.3}
+@media (max-height:700px){.photo{width:min(68vw,240px)}.photo.wide{width:min(84vw,340px)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
 .reveal.on{opacity:1;transform:none}
-.btns{display:flex;gap:18px;margin-top:38px;min-height:64px;align-items:center;justify-content:center;flex-wrap:wrap}
-button{font:600 1.1rem var(--sans);border:0;border-radius:40px;padding:15px 38px;cursor:pointer}
+.btns{display:flex;gap:16px;margin-top:34px;min-height:60px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{font:600 1.05rem var(--sans);border:0;border-radius:40px;padding:14px 34px;cursor:pointer}
 #yes{background:var(--rose);color:#4a1229;box-shadow:0 0 0 0 #f2b5c488;animation:pulse 1.8s infinite}
-#no{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
+#no{background:transparent;color:var(--rose);border:1.5px solid var(--rose);z-index:5}
 @keyframes pulse{70%{box-shadow:0 0 0 18px #f2b5c400}}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #win{display:none}
 #win.show{display:block;animation:pop .8s}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
-.sign{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.5rem;margin-top:26px}
+.sign{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.4rem;margin-top:22px}
 #petals{position:fixed;inset:0;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -40,7 +42,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <section>
 <h1>Mahbooba</h1>
-<p style="margin-top:18px">I made something small, just for you. Scroll slowly.</p>
+<p style="margin-top:16px">I made something small, just for you. Scroll slowly.</p>
 <div class="hint">scroll down ↓</div>
 </section>
 
@@ -62,33 +64,35 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <section id="ask">
 <div id="ques">
 <h2>Mahbooba, will you be mine, forever?</h2>
-<p style="margin:20px auto 0">I promise to love you, respect you, and choose you every day.</p>
+<p style="margin:18px auto 0">I promise to love you, respect you, and choose you every day.</p>
 <div class="btns" id="btns"><button id="yes">Yes 💖</button><button id="no">No</button></div>
 <div class="sign">— Hazil</div>
 </div>
 <div id="win"><h1>She said yes!</h1>
-<p style="margin:22px auto 0">Alhamdulillah. You just made me the happiest person in the world, Mahbooba.</p>
+<p style="margin:20px auto 0">Alhamdulillah. You just made me the happiest person in the world, Mahbooba.</p>
 <div class="sign">Forever yours, Hazil 🌹</div></div>
 </section>
 
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.3});
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const c=document.getElementById('petals'),g=c.getContext('2d');let P=[];
 function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
 function add(n,fast){for(let i=0;i<n;i++)P.push({x:Math.random()*c.width,y:fast?c.height+20:-20,s:6+Math.random()*10,v:(fast?-1:1)*(.4+Math.random()*1.2),d:Math.random()*2-1,a:Math.random()*6})}
-add(22);
+add(18);
 (function loop(){g.clearRect(0,0,c.width,c.height);
 P.forEach(p=>{p.y+=p.v;p.x+=p.d*.6+Math.sin(p.a+=.02)*.5;
 g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle='rgba(242,181,196,.55)';
 g.beginPath();g.ellipse(0,0,p.s,p.s*.6,0,0,7);g.fill();g.restore()});
 P=P.filter(p=>p.y>-40&&p.y<c.height+40);
-if(P.length<22&&!window.won)add(1);
+if(P.length<18&&!window.won)add(1);
 requestAnimationFrame(loop)})();
-const no=document.getElementById('no');
-function run(){no.style.position='fixed';
-no.style.left=Math.max(10,Math.random()*(innerWidth-110))+'px';
-no.style.top=Math.max(10,Math.random()*(innerHeight-60))+'px'}
+const no=document.getElementById('no'),ask=document.getElementById('ask');
+function run(){
+const w=no.offsetWidth,h=no.offsetHeight,W=ask.clientWidth,H=ask.clientHeight;
+no.style.position='absolute';
+no.style.left=Math.max(8,Math.random()*(W-w-16))+'px';
+no.style.top=Math.max(8,Math.random()*(H-h-16))+'px'}
 no.addEventListener('mouseover',run);no.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false});no.addEventListener('click',run);
 document.getElementById('yes').onclick=()=>{
 document.getElementById('ques').style.display='none';no.style.display='none';
