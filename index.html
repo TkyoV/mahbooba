@@ -302,7 +302,7 @@ setInterval(()=>{ if(opened && document.querySelectorAll('.leaf').length<16) spa
 function party(){ for(let i=0;i<14;i++) setTimeout(spawnLeaf,i*220); }
 
 // ---- cake, blow the candles, make a wish ----
-const WISH_API=""; // Cloudflare Worker address goes here
+const WISH_API="https://royal-forest-18c1mahbooba-wishes.tokyovoid-host.workers.dev"; // Cloudflare Worker address goes here
 let candlesOut=false, micStream=null, micCtx=null;
 function stopMic(){ try{ if(micStream) micStream.getTracks().forEach(t=>t.stop()); if(micCtx) micCtx.close(); }catch(e){} micStream=null; micCtx=null; }
 async function startBlow(){
