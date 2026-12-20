@@ -134,6 +134,30 @@ body.locked{overflow:hidden;height:100vh}
     <button class="btn" onclick="party()">Tap for a surprise 🎉</button>
   </div>
 
+  <section class="snap wishsec">
+    <h2 class="script rv">Make a wish</h2>
+    <div id="cakebox" class="rv">
+      <svg id="cake" viewBox="0 0 240 230" onclick="blown()">
+        <ellipse cx="120" cy="208" rx="108" ry="14" fill="#00000055"/>
+        <rect x="28" y="150" width="184" height="54" rx="14" fill="#ff8fb5"/>
+        <rect x="45" y="105" width="150" height="50" rx="12" fill="#ffd1e0"/>
+        <path d="M45 105 h150 v20 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 z" fill="#fff4f8"/>
+        <circle cx="70" cy="180" r="5" fill="#fff4f8"/><circle cx="105" cy="186" r="5" fill="#fff4f8"/><circle cx="140" cy="180" r="5" fill="#fff4f8"/><circle cx="172" cy="186" r="5" fill="#fff4f8"/>
+        <rect x="81" y="70" width="8" height="38" rx="3" fill="#fff"/><rect x="116" y="70" width="8" height="38" rx="3" fill="#ffb3d4"/><rect x="151" y="70" width="8" height="38" rx="3" fill="#fff"/>
+        <path class="flame" d="M85 40 C95 53 93 63 85 67 C77 63 75 53 85 40Z" fill="#ffc94d"/>
+        <path class="flame" d="M120 40 C130 53 128 63 120 67 C112 63 110 53 120 40Z" fill="#ffb347"/>
+        <path class="flame" d="M155 40 C165 53 163 63 155 67 C147 63 145 53 155 40Z" fill="#ffc94d"/>
+      </svg>
+      <p id="wishmsg">Close your eyes, think of a wish, then blow the candles 🕯️</p>
+      <button class="btn" id="blowbtn" onclick="startBlow()">Blow the candles 🌬️</button>
+      <div id="wishform">
+        <textarea id="wishtext" rows="3" placeholder="Write your wish here…"></textarea>
+        <button class="btn" onclick="sendWish()">Send my wish 💫</button>
+      </div>
+      <div id="wishdone"></div>
+    </div>
+  </section>
+
   <section class="snap">
     <h2 class="script rv">Our moments</h2>
     <div class="polaroid" style="--r:-3deg"><img src="Snapchat-552854714.jpg" alt=""><p>Us 🤍</p></div>
@@ -159,29 +183,7 @@ body.locked{overflow:hidden;height:100vh}
     </div>
   </section>
 
-  <section class="snap wishsec">
-    <h2 class="script rv">Make a wish</h2>
-    <div id="cakebox" class="rv">
-      <svg id="cake" viewBox="0 0 240 230" onclick="blown()">
-        <ellipse cx="120" cy="208" rx="108" ry="14" fill="#00000055"/>
-        <rect x="28" y="150" width="184" height="54" rx="14" fill="#ff8fb5"/>
-        <rect x="45" y="105" width="150" height="50" rx="12" fill="#ffd1e0"/>
-        <path d="M45 105 h150 v20 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 q-15 22 -30 0 z" fill="#fff4f8"/>
-        <circle cx="70" cy="180" r="5" fill="#fff4f8"/><circle cx="105" cy="186" r="5" fill="#fff4f8"/><circle cx="140" cy="180" r="5" fill="#fff4f8"/><circle cx="172" cy="186" r="5" fill="#fff4f8"/>
-        <rect x="81" y="70" width="8" height="38" rx="3" fill="#fff"/><rect x="116" y="70" width="8" height="38" rx="3" fill="#ffb3d4"/><rect x="151" y="70" width="8" height="38" rx="3" fill="#fff"/>
-        <path class="flame" d="M85 40 C95 53 93 63 85 67 C77 63 75 53 85 40Z" fill="#ffc94d"/>
-        <path class="flame" d="M120 40 C130 53 128 63 120 67 C112 63 110 53 120 40Z" fill="#ffb347"/>
-        <path class="flame" d="M155 40 C165 53 163 63 155 67 C147 63 145 53 155 40Z" fill="#ffc94d"/>
-      </svg>
-      <p id="wishmsg">Close your eyes, think of a wish, then blow the candles 🕯️</p>
-      <button class="btn" id="blowbtn" onclick="startBlow()">Blow the candles 🌬️</button>
-      <div id="wishform">
-        <textarea id="wishtext" rows="3" placeholder="Write your wish here…"></textarea>
-        <button class="btn" onclick="sendWish()">Send my wish 💫</button>
-      </div>
-      <div id="wishdone"></div>
-    </div>
-  </section>
+  
 
   <footer class="script rv" style="font-size:1.8rem">Made with love 💗</footer>
 </div>
@@ -298,7 +300,7 @@ function spawnLeaf(){
   const d=11+Math.random()*8; el.style.setProperty('--d',d+'s');
   document.body.appendChild(el); setTimeout(()=>el.remove(),d*1000+500);
 }
-setInterval(()=>{ if(opened && document.querySelectorAll('.leaf').length<16) spawnLeaf(); },1300);
+setInterval(()=>{ if(opened){ for(let n=0;n<3;n++) setTimeout(spawnLeaf,n*700); } },5000);
 function party(){ for(let i=0;i<14;i++) setTimeout(spawnLeaf,i*220); }
 
 // ---- cake, blow the candles, make a wish ----
@@ -339,7 +341,7 @@ function blown(){
 }
 async function sendWish(){
   const t=document.getElementById('wishtext').value.trim(); if(!t) return;
-  try{localStorage.setItem('mahbooba_wish',t)}catch(e){}
+  try{localStorage.setItem('mahbooba_wish_v2',t)}catch(e){}
   let sent=false;
   if(WISH_API){ try{ const r=await fetch(WISH_API+'/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wish:t})}); sent=r.ok; }catch(e){} }
   document.getElementById('wishform').style.display='none';
@@ -347,7 +349,7 @@ async function sendWish(){
   document.getElementById('wishdone').textContent='“'+t+'”';
   party();
 }
-try{ const w=localStorage.getItem('mahbooba_wish'); if(w){ document.getElementById('wishdone').textContent='Your wish: “'+w+'”'; } }catch(e){}
+try{ const w=localStorage.getItem('mahbooba_wish_v2'); if(w){ document.getElementById('wishdone').textContent='Your wish: “'+w+'”'; } }catch(e){}
 function checkPw(){
   const v=document.getElementById('pw').value.trim().toLowerCase();
   if(v==='mahbooba2026'){openSite();}
