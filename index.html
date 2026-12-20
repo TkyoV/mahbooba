@@ -106,10 +106,29 @@ body.locked{overflow:hidden;height:100vh}
 .hint{margin-top:26px;font-size:.95rem;opacity:.85;animation:bob 1.8s ease-in-out infinite;letter-spacing:1px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .nextnote{margin-top:10px;font-size:.95rem;opacity:.85;animation:bob 1.8s ease-in-out infinite}
+
+/* gift popup */
+#gift{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#10051699;backdrop-filter:blur(6px);opacity:0;transition:opacity 1s ease}
+#gift.on{display:flex}#gift.vis{opacity:1}
+.giftcard{position:relative;background:linear-gradient(160deg,#fff7ea,#ffe3ee);color:#5a2a3c;border-radius:26px;padding:30px 24px 26px;max-width:320px;width:86vw;text-align:center;box-shadow:0 20px 60px #000a;transform:translateY(40px) scale(.85);transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+#gift.vis .giftcard{transform:translateY(0) scale(1)}
+.giftcard h3{font-family:'Great Vibes',cursive;font-size:2.1rem;font-weight:400;color:#d6457d;margin-bottom:6px}
+.giftcard p{font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.35;margin:6px 0 14px}
+.giftcard svg{width:200px;max-width:70%;height:auto;animation:bloom 2.4s ease-out both}
+@keyframes bloom{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.giftcard .btn{margin-top:0;background:linear-gradient(90deg,#ff5e9c,#ff8fb5)}
 </style>
 </head>
 <body>
 <div class="bg"></div>
+<div id="gift" onclick="closeGift(event)">
+  <div class="giftcard">
+    <h3>A little gift for you</h3>
+    <svg viewBox="0 0 240 260"><path d="M120 250 C118 210 108 180 80 150" stroke="#5fae7a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M120 250 C122 205 130 175 160 145" stroke="#5fae7a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M120 250 C120 200 120 170 120 120" stroke="#5fae7a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M118 215 C90 215 76 200 74 188 C98 188 114 198 118 215Z" fill="#7cc490"/><path d="M122 205 C150 205 166 190 168 178 C144 178 126 188 122 205Z" fill="#7cc490"/><g transform="translate(80 140) scale(0.95)"><circle r="30" fill="#ff9ec4"/><path d="M-18 -4 C-14 -26 14 -26 18 -4 C14 -14 -14 -14 -18 -4Z" fill="#ff6f9f"/><path d="M-20 6 C-24 -16 -6 -30 6 -24 C-10 -18 -14 -4 -8 12Z" fill="#ff6f9f" opacity=".8"/><path d="M20 4 C24 -14 10 -28 0 -22 C14 -14 14 0 8 10Z" fill="#ff6f9f" opacity=".9"/><circle r="9" fill="#ff6f9f"/><path d="M-6 0 C-4 -8 6 -8 6 0 C4 -3 -4 -3 -6 0Z" fill="#ff9ec4" opacity=".8"/></g><g transform="translate(160 135) scale(0.95)"><circle r="30" fill="#ffc2d9"/><path d="M-18 -4 C-14 -26 14 -26 18 -4 C14 -14 -14 -14 -18 -4Z" fill="#ff8fb5"/><path d="M-20 6 C-24 -16 -6 -30 6 -24 C-10 -18 -14 -4 -8 12Z" fill="#ff8fb5" opacity=".8"/><path d="M20 4 C24 -14 10 -28 0 -22 C14 -14 14 0 8 10Z" fill="#ff8fb5" opacity=".9"/><circle r="9" fill="#ff8fb5"/><path d="M-6 0 C-4 -8 6 -8 6 0 C4 -3 -4 -3 -6 0Z" fill="#ffc2d9" opacity=".8"/></g><g transform="translate(120 100) scale(1.15)"><circle r="30" fill="#ff7fae"/><path d="M-18 -4 C-14 -26 14 -26 18 -4 C14 -14 -14 -14 -18 -4Z" fill="#e8456f"/><path d="M-20 6 C-24 -16 -6 -30 6 -24 C-10 -18 -14 -4 -8 12Z" fill="#e8456f" opacity=".8"/><path d="M20 4 C24 -14 10 -28 0 -22 C14 -14 14 0 8 10Z" fill="#e8456f" opacity=".9"/><circle r="9" fill="#e8456f"/><path d="M-6 0 C-4 -8 6 -8 6 0 C4 -3 -4 -3 -6 0Z" fill="#ff7fae" opacity=".8"/></g><path d="M60 250 L120 205 L180 250Z" fill="#ffd9a0" opacity=".9"/><path d="M60 250 L120 220 L180 250Z" fill="#ffb26b"/></svg>
+    <p>A flower for my princess, because you make everything bloom 🌸</p>
+    <button class="btn" onclick="closeGift()">Thank you 💖</button>
+  </div>
+</div>
 <audio id="bgm" src="AUD-20261220-WA0002.m4a" loop preload="auto"></audio>
 <button id="mbtn" onclick="toggleMusic()" style="display:none;position:fixed;top:14px;right:14px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff50;background:#ffffff20;color:#fff;font-size:1.3rem;backdrop-filter:blur(6px)">🎵</button>
 
@@ -135,7 +154,7 @@ body.locked{overflow:hidden;height:100vh}
     <h1 class="script">Happy Birthday<br>Mahbooba</h1>
     <p>A birthday cake is waiting for you below 🎂</p>
     <div class="hint">Swipe up ↓</div>
-    <button class="btn" onclick="party()">Tap for a surprise 🎉</button>
+    <button class="btn" onclick="openGift()">Tap for a surprise 🎁</button>
   </div>
 
   <section class="snap wishsec">
@@ -355,6 +374,17 @@ async function sendWish(){
   party();
 }
 try{ const w=localStorage.getItem('mahbooba_wish_v2'); if(w){ document.getElementById('wishdone').textContent='Your wish: “'+w+'”'; } }catch(e){}
+
+function openGift(){
+  const g=document.getElementById('gift'); g.classList.add('on');
+  setTimeout(()=>g.classList.add('vis'),30);
+  for(let i=0;i<18;i++) setTimeout(spawnLeaf,i*260);
+}
+function closeGift(e){
+  if(e && e.target && e.target.closest && e.target.closest('.giftcard') && !(e.target.classList&&e.target.classList.contains('btn'))) return;
+  const g=document.getElementById('gift'); g.classList.remove('vis');
+  setTimeout(()=>g.classList.remove('on'),1000);
+}
 function checkPw(){
   const v=document.getElementById('pw').value.trim().toLowerCase();
   if(v==='mahbooba2026'){openSite();}
