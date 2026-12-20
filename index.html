@@ -73,6 +73,12 @@ section{padding:110px 20px;min-height:90vh;display:flex;flex-direction:column;ju
 .signwrap svg path{opacity:0;transition:opacity 2.5s ease 1.5s}
 .fade.show .signwrap svg path{opacity:1}
 .f{animation-duration:9s!important}
+
+/* slowsnap */
+html{scroll-behavior:auto!important}
+.snap{min-height:100vh}
+section.snap{display:flex;flex-direction:column;justify-content:center}
+body.locked{overflow:hidden;height:100vh}
 </style>
 </head>
 <body>
@@ -97,14 +103,14 @@ section{padding:110px 20px;min-height:90vh;display:flex;flex-direction:column;ju
 </div>
 
 <div id="site">
-  <div class="hero">
+  <div class="hero snap">
     <div class="cake">🎂</div>
     <h1 class="script">Happy Birthday<br>Mahbooba</h1>
     <p>Scroll down, my princess 💖</p>
     <button class="btn" onclick="party()">Tap for a surprise 🎉</button>
   </div>
 
-  <section>
+  <section class="snap">
     <h2 class="script rv">Our moments</h2>
     <div class="polaroid" style="--r:-3deg"><img src="Snapchat-552854714.jpg" alt=""><p>Us 🤍</p></div>
     <div class="polaroid" style="--r:3deg"><img src="IMG_20261217_225655.jpg" alt=""><p>Cute you 🐾</p></div>
@@ -113,7 +119,7 @@ section{padding:110px 20px;min-height:90vh;display:flex;flex-direction:column;ju
     <div class="polaroid" style="--r:-2deg"><img src="IMG_20261122_220233.jpg" alt=""><p>Forever 🤍</p></div>
   </section>
 
-  <section>
+  <section class="snap">
     <h2 class="script rv">A little note</h2>
     <div class="letter fade">
       <span class="to">My dearest Mahbooba,</span><br><br>
@@ -181,6 +187,66 @@ function toggleMusic(){if(bgm.paused){window.__musicOff=false;playMusic()}else{w
 // first tap anywhere starts the music once the site is open
 document.addEventListener('click',()=>{if(opened&&bgm.paused&&!window.__musicOff){playMusic()}});
 document.addEventListener('touchstart',()=>{if(opened&&bgm.paused&&!window.__musicOff){playMusic()}},{passive:true});
+
+// slowsnap: one swipe moves exactly one section, gliding slowly
+(function(){
+  let busy=false, startY=0;
+  const DUR=2200;
+  function secs(){return Array.from(document.querySelectorAll('#site .snap'))}
+  function current(){
+    const s=secs(), y=window.scrollY+window.innerHeight/2;
+    let idx=0;
+    s.forEach((el,i)=>{if(el.offsetTop<=y) idx=i});
+    return idx;
+  }
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function glide(to){
+    const s=secs(); if(to<0||to>=s.length) return;
+    busy=true;
+    const from=window.scrollY;
+    let target=s[to].offsetTop;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    // tall sections: land at the top of the section
+    target=Math.min(target,max);
+    const t0=performance.now();
+    function step(now){
+      const p=Math.min((now-t0)/DUR,1);
+      window.scrollTo(0,from+(target-from)*ease(p));
+      if(p<1) requestAnimationFrame(step); else setTimeout(()=>{busy=false},250);
+    }
+    requestAnimationFrame(step);
+  }
+  function go(dir){
+    if(busy||!opened) return;
+    const i=current();
+    const s=secs();
+    const el=s[i], top=el.offsetTop, bottom=top+el.offsetHeight;
+    const vb=window.scrollY+window.innerHeight;
+    // inside a tall section first scroll normally in small slow steps
+    if(dir>0 && vb<bottom-40){ glideBy(Math.min(window.innerHeight*0.8,bottom-vb)); return }
+    if(dir<0 && window.scrollY>top+40){ glideBy(-Math.min(window.innerHeight*0.8,window.scrollY-top)); return }
+    glide(i+dir);
+  }
+  function glideBy(px){
+    busy=true; const from=window.scrollY, to=from+px, t0=performance.now(), D=1600;
+    function step(now){const p=Math.min((now-t0)/D,1);window.scrollTo(0,from+(to-from)*ease(p));
+      if(p<1) requestAnimationFrame(step); else setTimeout(()=>{busy=false},200)}
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('wheel',e=>{if(!opened) return;e.preventDefault();if(Math.abs(e.deltaY)>4) go(e.deltaY>0?1:-1)},{passive:false});
+  window.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});
+  window.addEventListener('touchmove',e=>{if(opened) e.preventDefault()},{passive:false});
+  window.addEventListener('touchend',e=>{
+    if(!opened) return;
+    const dy=startY-e.changedTouches[0].clientY;
+    if(Math.abs(dy)>30) go(dy>0?1:-1);
+  },{passive:true});
+  window.addEventListener('keydown',e=>{
+    if(!opened) return;
+    if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+    if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  });
+})();
 function checkPw(){
   const v=document.getElementById('pw').value.trim().toLowerCase();
   if(v==='mahbooba2026'){openSite();}
