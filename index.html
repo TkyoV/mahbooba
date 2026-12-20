@@ -54,6 +54,25 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .signwrap{margin-top:18px;text-align:right}
 .signwrap svg{width:62%;max-width:240px;height:auto;opacity:.92;filter:drop-shadow(0 0 .4px #1b2a8a)}
 .signwrap small{display:block;font-size:1.2rem;color:#2a1d8a;margin-top:-6px}
+
+/* ---- slow cinematic scroll ---- */
+html{scroll-behavior:smooth}
+section{padding:110px 20px;min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+.hero>*{opacity:0;transform:translateY(24px);animation:heroIn 2.2s ease forwards}
+.hero>*:nth-child(1){animation-delay:.3s}.hero>*:nth-child(2){animation-delay:1.1s}.hero>*:nth-child(3){animation-delay:1.9s}.hero>*:nth-child(4){animation-delay:2.6s}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(60px) scale(.96);filter:blur(8px);transition:opacity 2.2s cubic-bezier(.22,.61,.36,1),transform 2.2s cubic-bezier(.22,.61,.36,1),filter 2.2s ease}
+.rv.in{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.rv.out{opacity:.12;transform:translateY(-40px) scale(.97);filter:blur(5px)}
+.polaroid{opacity:0;filter:blur(8px);transform:translateY(70px) rotate(var(--r)) scale(.95);transition:opacity 2.4s cubic-bezier(.22,.61,.36,1),transform 2.4s cubic-bezier(.22,.61,.36,1),filter 2.4s ease}
+.polaroid.show{opacity:1!important;filter:blur(0);transform:translateY(0) rotate(var(--r)) scale(1)!important}
+.polaroid.out{opacity:.15!important;filter:blur(5px);transform:translateY(-40px) rotate(var(--r)) scale(.96)!important}
+.fade{opacity:0;transform:translateY(50px) rotate(-1deg);filter:blur(8px);transition:opacity 2.6s ease,transform 2.6s cubic-bezier(.22,.61,.36,1),filter 2.6s ease}
+.fade.show{opacity:1;transform:translateY(0) rotate(-1deg);filter:blur(0)}
+.fade.out{opacity:.15;filter:blur(5px)}
+.signwrap svg path{opacity:0;transition:opacity 2.5s ease 1.5s}
+.fade.show .signwrap svg path{opacity:1}
+.f{animation-duration:9s!important}
 </style>
 </head>
 <body>
@@ -86,7 +105,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
   </div>
 
   <section>
-    <h2 class="script">Our moments</h2>
+    <h2 class="script rv">Our moments</h2>
     <div class="polaroid" style="--r:-3deg"><img src="Snapchat-552854714.jpg" alt=""><p>Us 🤍</p></div>
     <div class="polaroid" style="--r:3deg"><img src="IMG_20261217_225655.jpg" alt=""><p>Cute you 🐾</p></div>
     <div class="polaroid" style="--r:-2deg"><img src="IMG_20261101_113849_599.jpg" alt=""><p>My princess 👑</p></div>
@@ -95,7 +114,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
   </section>
 
   <section>
-    <h2 class="script">A little note</h2>
+    <h2 class="script rv">A little note</h2>
     <div class="letter fade">
       <span class="to">My dearest Mahbooba,</span><br><br>
       Happy Birthday, my princess! 💖<br><br>
@@ -110,7 +129,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
     </div>
   </section>
 
-  <footer class="script" style="font-size:1.8rem">Made with love 💗</footer>
+  <footer class="script rv" style="font-size:1.8rem">Made with love 💗</footer>
 </div>
 
 <script>
@@ -133,8 +152,15 @@ function openSite(){
   document.getElementById('lock').style.display='none';
   document.getElementById('site').style.display='block';
   party();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show')}}),{threshold:.2});
-  document.querySelectorAll('.polaroid,.fade').forEach(el=>io.observe(el));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const t=e.target;
+    if(e.isIntersecting){t.classList.remove('out');t.classList.add('show','in')}
+    else if(t.classList.contains('show')||t.classList.contains('in')){
+      if(e.boundingClientRect.top<0){t.classList.add('out');t.classList.remove('show','in')}
+      else{t.classList.remove('show','in','out')}
+    }
+  }),{threshold:.35});
+  document.querySelectorAll('.polaroid,.fade,.rv').forEach(el=>io.observe(el));
 }
 function party(){
   const em=['🎈','💖','✨','🎉','🌸','🎂','💗'];
