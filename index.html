@@ -103,6 +103,9 @@ body.locked{overflow:hidden;height:100vh}
 #wishform{display:none;flex-direction:column;align-items:center;gap:6px;width:100%}
 #wishtext{width:100%;max-width:340px;padding:14px;border-radius:18px;border:1px solid #ffffff40;background:#ffffff15;color:#fff;font:inherit;font-size:1rem;outline:none;resize:none}
 #wishdone{font-family:'Caveat',cursive;font-size:1.5rem;color:#ffd9e8;line-height:1.4;max-width:320px}
+.hint{margin-top:26px;font-size:.95rem;opacity:.85;animation:bob 1.8s ease-in-out infinite;letter-spacing:1px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.nextnote{margin-top:10px;font-size:.95rem;opacity:.85;animation:bob 1.8s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -130,7 +133,8 @@ body.locked{overflow:hidden;height:100vh}
   <div class="hero snap">
     <div class="cake">🎂</div>
     <h1 class="script">Happy Birthday<br>Mahbooba</h1>
-    <p>Scroll down, my princess 💖</p>
+    <p>A birthday cake is waiting for you below 🎂</p>
+    <div class="hint">Swipe up ↓</div>
     <button class="btn" onclick="party()">Tap for a surprise 🎉</button>
   </div>
 
@@ -155,6 +159,7 @@ body.locked{overflow:hidden;height:100vh}
         <button class="btn" onclick="sendWish()">Send my wish 💫</button>
       </div>
       <div id="wishdone"></div>
+      <div class="nextnote">Swipe up for photos and a letter ↓</div>
     </div>
   </section>
 
@@ -345,7 +350,7 @@ async function sendWish(){
   let sent=false;
   if(WISH_API){ try{ const r=await fetch(WISH_API+'/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wish:t})}); sent=r.ok; }catch(e){} }
   document.getElementById('wishform').style.display='none';
-  document.getElementById('wishmsg').textContent= sent ? 'Your wish is saved 💖 May it come true.' : 'Your wish is kept safe on this phone 💖';
+  document.getElementById('wishmsg').textContent= sent ? 'Your wish is saved 💖 May it come true. Swipe up for a letter from me ↓' : 'Your wish is kept safe on this phone 💖 Swipe up for a letter from me ↓';
   document.getElementById('wishdone').textContent='“'+t+'”';
   party();
 }
